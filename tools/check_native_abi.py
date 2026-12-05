@@ -19,7 +19,9 @@ Checks:
     Platform-specific members are read only when getPlatform() is "windows"
     (windowsSandboxDeniesArg since 2.1.299; windowsProcessList,
     windowsProcessCreationTime and windowsFolderSecurity since 2.1.302;
-    mxc, the Windows sandbox backend, since 2.1.326) or "macos" (posixFsAt
+    mxc, the Windows sandbox backend, since 2.1.326; windowsFsAt, the Windows
+    ripgrep directory handle helper gated on drive-letter paths, since 2.1.337)
+    or "macos" (posixFsAt
     and ttyName, 2.1.302). getPlatform() maps the platform:"linux" the
     bundler baked in, so Android takes the Linux branch.
     stringifyToBytes and stringifyToBytesFallbacks (2.1.327) are optional:
@@ -83,6 +85,7 @@ KNOWN_BUN_ANT = {
     'stringifyToBytesFallbacks',
     'ttyName',
     'windowsFolderSecurity',
+    'windowsFsAt',
     'windowsProcessCreationTime',
     'windowsProcessList',
     'windowsSandboxDeniesArg',

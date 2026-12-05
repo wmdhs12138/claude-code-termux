@@ -209,6 +209,15 @@ class NativeAbiCheckTests(unittest.TestCase):
         report = self.module.analyze(self.graph([("/$bunfs/root/chunk-crash.js", src)]))
         self.assertEqual(report["bun_ant_members"], ["disableCrashReportUpload", "enableCrashReportUpload"])
 
+    def test_accepts_windows_fs_at(self):
+        src = (
+            b'function openWin(e){if(!/^[A-Za-z]:\\/.test(e))return;'
+            b'let h=Bun.ant.windowsFsAt.open(0,"\\??\\"+e,0);'
+            b'Bun.ant.windowsFsAt.close(h)}'
+        )
+        report = self.module.analyze(self.graph([("/$bunfs/root/chunk-rg.js", src)]))
+        self.assertEqual(report["bun_ant_members"], ["windowsFsAt"])
+
     def test_accepts_the_2_1_302_interfaces(self):
         # getPlatform() reads platform:"linux" baked in by the bundler, so the
         # Windows and macOS branches below never run on Android. loginTty is
